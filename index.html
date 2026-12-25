@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>Shushan</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <canvas id="map" aria-label="A mountain of the 3,000 most common Chinese characters. Press / to search it."></canvas>
+  <header id="titlebar"></header>
+
+  <div id="count">
+    <button id="tally" aria-label="Your progress"><b id="number">0</b></button>
+    <p>of 3,000 characters</p>
+    <p id="cover"></p>
+    <nav id="tones" aria-label="Characters by tone"></nav>
+  </div>
+
+  <aside id="panel" class="glass" hidden></aside>
+  <p id="status" role="status"></p>
+
+  <div id="dock" class="glass">
+    <div id="results" role="listbox" aria-label="Matches" hidden></div>
+    <div id="buttons">
+      <button id="find-open" aria-label="Find" data-tip="Find a character"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
+      <button id="next-open" aria-label="Next up" data-tip="The next characters on the path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 19.500L10 7l4 7 2-3 4.500 8.500z"/><path d="M10 7V3.500l3.500 1.300L10 6"/></svg></button>
+      <button id="add-open" aria-label="Add from text" data-tip="Paste text you can read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="progress-open" aria-label="Progress" data-tip="Your progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.500c4 0 4.500-5 8-5s4-8 8-8"/><path d="M4 21h16" opacity=".5"/></svg></button>
+      <button id="script" aria-label="Show traditional characters" data-tip="Switch to traditional" lang="zh">简</button>
+    </div>
+    <input id="find" type="text" placeholder="Character, pinyin, meaning or rank" aria-label="Find a character" autocomplete="off" hidden>
+    <form id="add" class="ask" hidden>
+      <textarea id="text" rows="1" placeholder="Paste Chinese you can already read" aria-label="Text whose characters you have learnt"></textarea>
+      <button type="submit" disabled>Add</button>
+    </form>
+  </div>
+
+  <div id="tip" class="glass" aria-hidden="true"></div>
+  <div id="rim" aria-hidden="true"></div>
+</body>
+</html>

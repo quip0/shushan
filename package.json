@@ -1,0 +1,24 @@
+{
+  "name": "shushan",
+  "version": "0.1.0",
+  "description": "The 3,000 most common Chinese characters as a mountain that lights up as you learn them",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "prestart": "node scripts/ensure-electron.js && node scripts/ensure-signature.js",
+    "app": "node scripts/make-app.js",
+    "data": "node scripts/build-data.js",
+    "test": "node --test test/",
+    "postinstall": "node scripts/ensure-electron.js && node scripts/ensure-signature.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "allowScripts": {
+    "electron@45.8.2": true
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  }
+}
